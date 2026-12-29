@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1,120°C of Temperature Did Nothing — Flow Alone Split SiHCl3 Precursor Efficiency by 3.2× — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Chemistry</span><span class="chip dark">CH-06</span><span class="chip dark">trend</span>
+<h1>1,120°C of Temperature Did Nothing — Flow Alone Split SiHCl3 Precursor Efficiency by 3.2×</h1>
+<div class="sub">One epitaxial growth calculator, one precursor recipe, four material-grade cases: 0.206091% down to 0.064483%, monotonically.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (%)</h2><div class="card"><div class="bars">
+<div class="bar hl" style="height:29px"><span>0.206091</span></div>
+<div class="bar" style="height:17px"><span>0.122217</span></div>
+<div class="bar" style="height:11px"><span>0.082115</span></div>
+<div class="bar" style="height:9px"><span>0.064483</span></div>
+</div><div class="xlab">
+<div>低牌号/轻质工况</div>
+<div>常用牌号基准</div>
+<div>高牌号/重载工况</div>
+<div>极端介质工况</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/ch-06-precursor-efficiency-material-grade-4-cases" target="_blank" rel="noopener">https://www.supercalculator.top/insights/ch-06-precursor-efficiency-material-grade-4-cases</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-033--ch-2119" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"e7-wafer_fab_equipment-08-033--ch-2119":{"id":"CH-2119","title":"Epitaxial Growth & Thickness Control — SiHCl3 Precursor Efficiency Calculator","url":"https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-033--ch-2119","inputs":[{"key":"precursor_flow","type":"number","def":100,"unit":"sccm","units":["sccm","slm","mol/min","mol/s"],"min":0,"max":100000,"step":0.1,"options":null},{"key":"deposition_time","type":"number","def":600,"unit":"s","units":["s","min","h"],"min":0,"max":86400,"step":1,"options":null},{"key":"wafer_area","type":"number","def":706.86,"unit":"cm²","units":["cm²","in²","mm²"],"min":0,"max":100000,"step":0.01,"options":null},{"key":"film_thickness","type":"number","def":4,"unit":"µm","units":["µm","nm","mil","Å"],"min":0,"max":1000,"step":0.001,"options":null},{"key":"temperature","type":"number","def":1050,"unit":"°C","units":["°C","K","°F"],"min":200,"max":1600,"step":1,"options":null},{"key":"activation_energy","type":"number","def":183,"unit":"kJ/mol","units":["kJ/mol","kcal/mol","eV"],"min":10,"max":600,"step":0.1,"options":null},{"key":"pre_exponential","type":"number","def":10000000000000,"unit":"1/s","units":["1/s","1/min"],"min":1000000,"max":1000000000000000000,"step":1000000,"options":null}],"outputs":[{"key":"precursor_efficiency_pct","unit":"%","primary":true},{"key":"si_deposited_mol","unit":"mol","primary":false},{"key":"si_fed_mol","unit":"mol","primary":false},{"key":"growth_rate_um_min","unit":"µm/min","primary":false},{"key":"arrhenius_k_s","unit":"s⁻¹","primary":false},{"key":"delta_h_kj_mol","unit":"kJ/mol","primary":false},{"key":"hcl_byproduct_mol","unit":"mol","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Lab Condition","inputs":{"precursor_flow":100,"deposition_time":600,"wafer_area":706.86,"film_thickness":4,"temperature":1050,"activation_energy":183,"pre_exponential":10000000000000},"units":{"precursor_flow":"sccm","deposition_time":"s","wafer_area":"cm²","film_thickness":"µm","temperature":"°C","activation_energy":"kJ/mol","pre_exponential":"1/s"}},{"case_id":"case-02-high-load","name":"Critical / Boundary Condition","inputs":{"precursor_flow":150,"deposition_time":600,"wafer_area":706.86,"film_thickness":4,"temperature":1100,"activation_energy":183,"pre_exponential":10000000000000},"units":{"precursor_flow":"sccm","deposition_time":"s","wafer_area":"cm²","film_thickness":"µm","temperature":"°C","activation_energy":"kJ/mol","pre_exponential":"1/s"}},{"case_id":"case-03-critical-alert","name":"Out-of-Range / Instability Alert","inputs":{"precursor_flow":200,"deposition_time":600,"wafer_area":706.86,"film_thickness":3,"temperature":1050,"activation_energy":183,"pre_exponential":10000000000000},"units":{"precursor_flow":"sccm","deposition_time":"s","wafer_area":"cm²","film_thickness":"µm","temperature":"°C","activation_energy":"kJ/mol","pre_exponential":"1/s"}},{"case_id":"case-04-imperial-units","name":"Non-SI / Mixed Units Conversion","inputs":{"precursor_flow":0.1,"deposition_time":10,"wafer_area":109.56,"film_thickness":0.15748,"temperature":1323.15,"activation_energy":183,"pre_exponential":10000000000000},"units":{"precursor_flow":"slm","deposition_time":"min","wafer_area":"in²","film_thickness":"mil","temperature":"K","activation_energy":"kJ/mol","pre_exponential":"1/s"}},{"case_id":"case-05-precision-check","name":"Precision & Error Margin Check","inputs":{"precursor_flow":95,"deposition_time":600,"wafer_area":706.86,"film_thickness":4000,"temperature":1050,"activation_energy":183,"pre_exponential":10000000000000},"units":{"precursor_flow":"sccm","deposition_time":"s","wafer_area":"cm²","film_thickness":"nm","temperature":"°C","activation_energy":"kJ/mol","pre_exponential":"1/s"}}]},"e7-wafer_fab_equipment-08-019--ch-2021":{"id":"CH-2021","title":"Epitaxial Growth & Thickness Control Calculator — 1100 °C Growth Temperature, TTV in µm","url":"https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-019--ch-2021","inputs":[{"key":"growth_temperature","type":"number","def":1100,"unit":"°C","units":["°C","K","°F"],"min":600,"max":1400,"step":1,"options":null},{"key":"activation_energy","type":"number","def":180,"unit":"kJ/mol","units":["kJ/mol","eV","kcal/mol"],"min":50,"max":400,"step":1,"options":null},{"key":"ref_growth_rate","type":"number","def":1,"unit":"um/min","units":["um/min","nm/min","um/h"],"min":0.001,"max":100,"step":0.01,"options":null},{"key":"deposition_time","type":"number","def":15,"unit":"min","units":["min","s","h"],"min":0.1,"max":600,"step":0.1,"options":null},{"key":"radial_temp_uniformity","type":"number","def":0.6,"unit":"K","units":["K","°C","°F"],"min":0,"max":20,"step":0.01,"options":null},{"key":"tool_baseline_ttv","type":"number","def":0.05,"unit":"um","units":["um","nm"],"min":0,"max":5,"step":0.001,"options":null}],"outputs":[{"key":"ttv_um","unit":"µm","primary":true},{"key":"thickness_um","unit":"µm","primary":false},{"key":"growth_rate_um_per_min","unit":"µm/min","primary":false},{"key":"thermal_ttv_um","unit":"µm","primary":false},{"key":"ttv_ratio_percent","unit":"%","primary":false},{"key":"arrhenius_factor","unit":"empty","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Lab Condition","inputs":{"growth_temperature":1100,"activation_energy":180,"ref_growth_rate":1,"deposition_time":15,"radial_temp_uniformity":0.6,"tool_baseline_ttv":0.05},"units":{"growth_temperature":"°C","activation_energy":"kJ/mol","ref_growth_rate":"um/min","deposition_time":"min","radial_temp_uniformity":"K","tool_baseline_ttv":"um"}},{"case_id":"case-02-high-load","name":"Critical / Boundary Condition","inputs":{"growth_temperature":1150,"activation_energy":180,"ref_growth_rate":1,"deposition_time":25,"radial_temp_uniformity":1.2,"tool_baseline_ttv":0.05},"units":{"growth_temperature":"°C","activation_energy":"kJ/mol","ref_growth_rate":"um/min","deposition_time":"min","radial_temp_uniformity":"K","tool_baseline_ttv":"um"}},{"case_id":"case-03-critical-alert","name":"Out-of-Range / Instability Alert","inputs":{"growth_temperature":1180,"activation_energy":200,"ref_growth_rate":1,"deposition_time":30,"radial_temp_uniformity":2.5,"tool_baseline_ttv":0.05},"units":{"growth_temperature":"°C","activation_energy":"kJ/mol","ref_growth_rate":"um/min","deposition_time":"min","radial_temp_uniformity":"K","tool_baseline_ttv":"um"}},{"case_id":"case-04-imperial-units","name":"Non-SI / Mixed Units Conversion","inputs":{"growth_temperature":2012,"activation_energy":1.8656,"ref_growth_rate":1,"deposition_time":0.25,"radial_temp_uniformity":1.08,"tool_baseline_ttv":0.05},"units":{"growth_temperature":"°F","activation_energy":"eV","ref_growth_rate":"um/min","deposition_time":"h","radial_temp_uniformity":"°F","tool_baseline_ttv":"um"}},{"case_id":"case-05-precision-check","name":"Precision & Error Margin Check","inputs":{"growth_temperature":1080,"activation_energy":175,"ref_growth_rate":1,"deposition_time":12,"radial_temp_uniformity":0.4,"tool_baseline_ttv":0.03},"units":{"growth_temperature":"°C","activation_energy":"kJ/mol","ref_growth_rate":"um/min","deposition_time":"min","radial_temp_uniformity":"K","tool_baseline_ttv":"um"}}]}};
+const CALCS = {};
+CALCS["e7-wafer_fab_equipment-08-033--ch-2119"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+  const num = (v, d) => (typeof v === 'number' && isFinite(v)) ? v : d;
+  const pick = (m, k, d) => (m[k] !== undefined ? m[k] : d);
+
+  const FLOW = { sccm: 1 / 22414 / 60, slm: 1000 / 22414 / 60, 'mol/min': 1 / 60, 'mol/s': 1 };
+  const TIME = { s: 1, min: 60, h: 3600 };
+  const AREA = { 'cm2': 1, 'cm²': 1, 'in2': 6.4516, 'in²': 6.4516, 'mm2': 0.01, 'mm²': 0.01 };
+  const THK = { 'um': 1e-4, 'µm': 1e-4, 'nm': 1e-7, 'mil': 2.54e-3, 'A': 1e-8, 'Å': 1e-8 };
+  const EA = { 'kJ/mol': 1000, 'kcal/mol': 4184, 'eV': 96485, 'J/mol': 1 };
+  const PRE = { '1/s': 1, 's^-1': 1, '1/min': 1 / 60 };
+
+  const R = 8.314462618;
+  const M_SI = 28.0855;
+  const M_TCS = 135.45;
+  const RHO_SI = 2.3290;
+  const DHF_TCS = -496.22;
+  const DHF_HCL = -92.31;
+
+  const toK = (v, unit) => {
+    const un = String(unit || '°C');
+    if (un === 'K' || un === 'k') return v;
+    if (un === '°F' || un === 'F' || un === 'degF') return (v - 32) * 5 / 9 + 273.15;
+    return v + 273.15;
+  };
+
+  const qFlow = num(inp.precursor_flow, 100) * pick(FLOW, u.precursor_flow || 'sccm', FLOW.sccm);
+  const tSec = num(inp.deposition_time, 600) * pick(TIME, u.deposition_time || 's', 1);
+  const aCm2 = num(inp.wafer_area, 706.86) * pick(AREA, u.wafer_area || 'cm²', 1);
+  const dCm = num(inp.film_thickness, 4) * pick(THK, u.film_thickness || 'µm', 1e-4);
+  const tK = toK(num(inp.temperature, 1050), u.temperature || '°C');
+  const eaJ = num(inp.activation_energy, 183) * pick(EA, u.activation_energy || 'kJ/mol', 1000);
+  const a0 = num(inp.pre_exponential, 1e13) * pick(PRE, u.pre_exponential || '1/s', 1);
+
+  const nFed = qFlow * tSec;
+  const volCm3 = aCm2 * dCm;
+  const mSi = RHO_SI * volCm3;
+  const nDep = mSi / M_SI;
+  const eta = nFed > 0 ? (nDep / nFed) * 100 : 0;
+  const growth = tSec > 0 ? (dCm * 1e4) / (tSec / 60) : 0;
+  const k = a0 * Math.exp(-eaJ / (R * tK));
+  const dH = 3 * DHF_HCL - DHF_TCS;
+  const nHcl = 3 * nDep;
+
+  let status = 'safe';
+  let idx = 0;
+  if (!(nFed > 0) || eta < 30) { status = 'critical'; idx = 2; }
+  else if (eta < 50) { status = 'warning'; idx = 1; }
+  if (status === 'safe' && (tK < 1173.15 || tK > 1473.15)) { status = 'warning'; idx = 1; }
+
+  const steps = [
+    { step_no: 1, key: 'precursor_flow', formula: 'Q_mol = Q × f_unit', substituted: 'Q = ' + qFlow.toExponential(4) + ' mol/s', value: qFlow, unit: 'mol/s' },
+    { step_no: 2, key: 'deposition_time', formula: 't = t × f_unit', substituted: 't = ' + tSec.toFixed(3) + ' s', value: tSec, unit: 's' },
+    { step_no: 3, key: 'wafer_area', formula: 'A = A × f_unit', substituted: 'A = ' + aCm2.toFixed(3) + ' cm²', value: aCm2, unit: 'cm²' },
+    { step_no: 4, key: 'film_thickness', formula: 'd = d × f_unit', substituted: 'd = ' + dCm.toExponential(4) + ' cm', value: dCm, unit: 'cm' },
+    { step_no: 5, key: 'temperature', formula: 'T[K] = T[°C] + 273.15', substituted: 'T = ' + tK.toFixed(2) + ' K', value: tK, unit: 'K' },
+    { step_no: 6, key: 'si_fed_mol', formula: 'n_fed = Q_mol × t', substituted: 'n_fed = ' + qFlow.toExponential(4) + ' × ' + tSec.toFixed(1) + ' = ' + nFed.toExponential(4) + ' mol', value: nFed, unit: 'mol' },
+    { step_no: 7, key: 'si_volume', formula: 'V = A × d; m = ρ × V', substituted: 'V = ' + volCm3.toExponential(4) + ' cm³; m = ' + mSi.toFixed(5) + ' g', value: volCm3, unit: 'cm³' },
+    { step_no: 8, key: 'si_deposited_mol', formula: 'n_dep = m / M_Si', substituted: 'n_dep = ' + mSi.toFixed(5) + ' / 28.0855 = ' + nDep.toExponential(4) + ' mol', value: nDep, unit: 'mol' },
+    { step_no: 9, key: 'precursor_efficiency_pct', formula: 'η = n_dep / n_fed × 100%', substituted: 'η = ' + nDep.toExponential(4) + ' / ' + nFed.toExponential(4) + ' × 100% = ' + eta.toFixed(2) + '%', value: eta, unit: '%' },
+    { step_no: 10, key: 'growth_rate_um_min', formula: 'GR = d / t', substituted: 'GR = ' + (dCm * 1e4).toFixed(3) + ' µm / ' + (tSec / 60).toFixed(2) + ' min = ' + growth.toFixed(4) + ' µm/min', value: growth, unit: 'µm/min' },
+    { step_no: 11, key: 'arrhenius_k_s', formula: 'k = A₀ exp(-Ea/RT)', substituted: 'k = ' + a0.toExponential(2) + ' × exp(-' + eaJ.toFixed(0) + '/(8.3145×' + tK.toFixed(2) + ')) = ' + k.toExponential(3) + ' s⁻¹', value: k, unit: 's⁻¹' },
+    { step_no: 12, key: 'delta_h_kj_mol', formula: 'ΔH = Σν ΔH_f', substituted: 'ΔH = 3×(-92.31) - (-496.22) = ' + dH.toFixed(2) + ' kJ/mol', value: dH, unit: 'kJ/mol' },
+    { step_no: 13, key: 'hcl_byproduct_mol', formula: 'n_HCl = 3 n_dep', substituted: 'n_HCl = 3 × ' + nDep.toExponential(4) + ' = ' + nHcl.toExponential(4) + ' mol', value: nHcl, unit: 'mol' }
+  ];
+
+  return {
+    outputs: {
+      precursor_efficiency_pct: eta,
+      si_deposited_mol: nDep,
+      si_fed_mol: nFed,
+      growth_rate_um_min: growth,
+      arrhenius_k_s: k,
+      delta_h_kj_mol: dH,
+      hcl_byproduct_mol: nHcl
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+CALCS["e7-wafer_fab_equipment-08-019--ch-2021"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+  const num = (v, d) => (typeof v === 'number' && isFinite(v)) ? v : d;
+  const R_GAS = 8.314462618;
+  const T_REF_K = 1373.15;
+  const steps = [];
+  const push = (key, formula, substituted, value, unit) => {
+    steps.push({ step_no: steps.length + 1, key: key, formula: formula, substituted: substituted, value: value, unit: unit });
+  };
+
+  const tRaw = num(inp.growth_temperature, 1100);
+  const tUnit = u.growth_temperature || '°C';
+  let T_K;
+  if (tUnit === 'K') { T_K = tRaw; }
+  else if (tUnit === '°F') { T_K = (tRaw - 32) * 5 / 9 + 273.15; }
+  else { T_K = tRaw + 273.15; }
+  push('T_K', 'T[K] = T[°C] + 273.15', tRaw + ' ' + tUnit + ' -> ' + T_K.toFixed(2) + ' K', T_K, 'K');
+
+  const eaRaw = num(inp.activation_energy, 180);
+  const eaUnit = u.activation_energy || 'kJ/mol';
+  let EA_J;
+  if (eaUnit === 'eV') { EA_J = eaRaw * 96485.33212; }
+  else if (eaUnit === 'kcal/mol') { EA_J = eaRaw * 4184; }
+  else { EA_J = eaRaw * 1000; }
+  push('EA_J', 'Ea[J/mol] = Ea[kJ/mol] x 1000', eaRaw + ' ' + eaUnit + ' -> ' + EA_J.toFixed(1) + ' J/mol', EA_J, 'J/mol');
+
+  const rrefRaw = num(inp.ref_growth_rate, 1.0);
+  const rrefUnit = u.ref_growth_rate || 'um/min';
+  let R_REF;
+  if (rrefUnit === 'nm/min') { R_REF = rrefRaw / 1000; }
+  else if (rrefUnit === 'um/h') { R_REF = rrefRaw / 60; }
+  else { R_REF = rrefRaw; }
+  push('R_REF', 'R_ref[um/min] = R_ref x factor', rrefRaw + ' ' + rrefUnit + ' -> ' + R_REF.toFixed(6) + ' um/min', R_REF, 'um/min');
+
+  const tRaw2 = num(inp.deposition_time, 15);
+  const tUnit2 = u.deposition_time || 'min';
+  let T_MIN;
+  if (tUnit2 === 's') { T_MIN = tRaw2 / 60; }
+  else if (tUnit2 === 'h') { T_MIN = tRaw2 * 60; }
+  else { T_MIN = tRaw2; }
+  push('T_MIN', 't[min] = t x 60', tRaw2 + ' ' + tUnit2 + ' -> ' + T_MIN.toFixed(3) + ' min', T_MIN, 'min');
+
+  const dtRaw = num(inp.radial_temp_uniformity, 0.6);
+  const dtUnit = u.radial_temp_uniformity || 'K';
+  const DT_K = dtUnit === '°F' ? dtRaw * 5 / 9 : dtRaw;
+  push('DT_K', 'dT[K] = dT[F] x 5/9', dtRaw + ' ' + dtUnit + ' -> ' + DT_K.toFixed(3) + ' K', DT_K, 'K');
+
+  const toolRaw = num(inp.tool_baseline_ttv, 0.05);
+  const toolUnit = u.tool_baseline_ttv || 'um';
+  const TOOL = toolUnit === 'nm' ? toolRaw / 1000 : toolRaw;
+  push('TTV_TOOL', 'TTV_tool[um] = TTV_tool x factor', toolRaw + ' ' + toolUnit + ' -> ' + TOOL.toFixed(4) + ' um', TOOL, 'um');
+
+  if (!(T_K > 0) || !isFinite(T_K) || !(T_MIN > 0)) {
+    return {
+      outputs: { growth_rate_um_per_min: 0, thickness_um: 0, thermal_ttv_um: 0, ttv_um: 0, ttv_ratio_percent: 0, arrhenius_factor: 0 },
+      steps: steps,
+      status: 'critical',
+      triggered_threshold_index: 2
+    };
+  }
+
+  const invT = 1 / T_K;
+  const invTref = 1 / T_REF_K;
+  const exponent = -(EA_J / R_GAS) * (invT - invTref);
+  const arr = Math.exp(exponent);
+  push('arrhenius_factor', 'k = exp[-(Ea/Rg)(1/T - 1/T_ref)]', 'exp[' + exponent.toFixed(6) + '] = ' + arr.toFixed(6), arr, 'empty');
+
+  const R = R_REF * arr;
+  push('growth_rate_um_per_min', 'R = R_ref x k', R_REF.toFixed(6) + ' x ' + arr.toFixed(6) + ' = ' + R.toFixed(6), R, 'um/min');
+
+  const thickness = R * T_MIN;
+  push('thickness_um', 'h = R x t', R.toFixed(6) + ' x ' + T_MIN.toFixed(3) + ' = ' + thickness.toFixed(4), thickness, 'um');
+
+  const dRdT = R * EA_J / (R_GAS * T_K * T_K);
+  push('dR_dT', 'dR/dT = R*Ea/(Rg*T^2)', dRdT.toFixed(6), dRdT, 'um/(min*K)');
+
+  const thermal = dRdT * DT_K * T_MIN;
+  push('thermal_ttv_um', 'TTV_th = (dR/dT)*dT*t', dRdT.toFixed(6) + ' x ' + DT_K.toFixed(3) + ' x ' + T_MIN.toFixed(3) + ' = ' + thermal.toFixed(4), thermal, 'um');
+
+  const ttv = Math.sqrt(thermal * thermal + TOOL * TOOL);
+  push('ttv_um', 'TTV = sqrt(TTV_th^2 + TTV_tool^2)', 'sqrt(' + (thermal * thermal).toFixed(6) + ' + ' + (TOOL * TOOL).toFixed(6) + ') = ' + ttv.toFixed(4), ttv, 'um');
+
+  const ratio = thickness > 0 ? (ttv / thickness) * 100 : 999;
+  push('ttv_ratio_percent', 'U = TTV/h x 100%', ttv.toFixed(4) + ' / ' + thickness.toFixed(4) + ' x 100 = ' + ratio.toFixed(3), ratio, '%');
+
+  let status = 'safe';
+  let idx = 0;
+  if (T_K < 873.15 || T_K > 1673.15) { status = 'critical'; idx = 2; }
+  else if (ratio > 2.0 || ttv > 3.0) { status = 'critical'; idx = 2; }
+  else if (ratio > 1.0 || ttv > 1.5) { status = 'warning'; idx = 1; }
+
+  return {
+    outputs: {
+      growth_rate_um_per_min: R,
+      thickness_um: thickness,
+      thermal_ttv_um: thermal,
+      ttv_um: ttv,
+      ttv_ratio_percent: ratio,
+      arrhenius_factor: arr
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>

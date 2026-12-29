@@ -1,0 +1,647 @@
+{
+  "article_id": "TRD-00703",
+  "article_key": "ch-06-precursor-efficiency-material-grade-4-cases",
+  "content_type": "data_trend_report",
+  "domain": "CH",
+  "sub_category": "CH-06",
+  "report_url": "https://www.supercalculator.top/insights/ch-06-precursor-efficiency-material-grade-4-cases",
+  "calculators": [
+    {
+      "id": "CH-2119",
+      "slug": "e7-wafer_fab_equipment-08-033--ch-2119",
+      "url": "https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-033--ch-2119",
+      "standard_ref": "EXT7-SEMIS8",
+      "title_en": "Epitaxial Growth & Thickness Control — SiHCl3 Precursor Efficiency Calculator",
+      "title_zh": "外延生长与厚度控制 · 前驱体 SiHCl3 效率计算器",
+      "source_file": "src/e7-wafer_fab_equipment-08-033--ch-2119.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "precursor_flow",
+            "type": "number",
+            "default_value": 100,
+            "min": 0,
+            "max": 100000,
+            "step": 0.1,
+            "default_unit": "sccm",
+            "allowed_units": [
+              "sccm",
+              "slm",
+              "mol/min",
+              "mol/s"
+            ],
+            "unit_factors_to_si": {
+              "sccm": 7.4358e-7,
+              "slm": 0.00074358,
+              "mol/min": 0.0166667,
+              "mol/s": 1
+            }
+          },
+          {
+            "key": "deposition_time",
+            "type": "number",
+            "default_value": 600,
+            "min": 0,
+            "max": 86400,
+            "step": 1,
+            "default_unit": "s",
+            "allowed_units": [
+              "s",
+              "min",
+              "h"
+            ],
+            "unit_factors_to_si": {
+              "s": 1,
+              "min": 60,
+              "h": 3600
+            }
+          },
+          {
+            "key": "wafer_area",
+            "type": "number",
+            "default_value": 706.86,
+            "min": 0,
+            "max": 100000,
+            "step": 0.01,
+            "default_unit": "cm²",
+            "allowed_units": [
+              "cm²",
+              "in²",
+              "mm²"
+            ],
+            "unit_factors_to_si": {
+              "cm²": 1,
+              "in²": 6.4516,
+              "mm²": 0.01
+            }
+          },
+          {
+            "key": "film_thickness",
+            "type": "number",
+            "default_value": 4,
+            "min": 0,
+            "max": 1000,
+            "step": 0.001,
+            "default_unit": "µm",
+            "allowed_units": [
+              "µm",
+              "nm",
+              "mil",
+              "Å"
+            ],
+            "unit_factors_to_si": {
+              "µm": 0.0001,
+              "nm": 1e-7,
+              "mil": 0.00254,
+              "Å": 1e-8
+            }
+          },
+          {
+            "key": "temperature",
+            "type": "number",
+            "default_value": 1050,
+            "min": 200,
+            "max": 1600,
+            "step": 1,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1,
+              "K": 1,
+              "°F": 1
+            }
+          },
+          {
+            "key": "activation_energy",
+            "type": "number",
+            "default_value": 183,
+            "min": 10,
+            "max": 600,
+            "step": 0.1,
+            "default_unit": "kJ/mol",
+            "allowed_units": [
+              "kJ/mol",
+              "kcal/mol",
+              "eV"
+            ],
+            "unit_factors_to_si": {
+              "kJ/mol": 1000,
+              "kcal/mol": 4184,
+              "eV": 96485
+            }
+          },
+          {
+            "key": "pre_exponential",
+            "type": "number",
+            "default_value": 10000000000000,
+            "min": 1000000,
+            "max": 1000000000000000000,
+            "step": 1000000,
+            "default_unit": "1/s",
+            "allowed_units": [
+              "1/s",
+              "1/min"
+            ],
+            "unit_factors_to_si": {
+              "1/s": 1,
+              "1/min": 0.0166667
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "precursor_efficiency_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": true
+          },
+          {
+            "key": "si_deposited_mol",
+            "unit": "mol",
+            "precision": 6,
+            "is_primary": false
+          },
+          {
+            "key": "si_fed_mol",
+            "unit": "mol",
+            "precision": 6,
+            "is_primary": false
+          },
+          {
+            "key": "growth_rate_um_min",
+            "unit": "µm/min",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "arrhenius_k_s",
+            "unit": "s⁻¹",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "delta_h_kj_mol",
+            "unit": "kJ/mol",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "hcl_byproduct_mol",
+            "unit": "mol",
+            "precision": 6,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准实验条件",
+          "name_zh_tw": "標準實驗條件",
+          "name_en": "Standard Lab Condition",
+          "name_ja": "標準実験条件",
+          "name_fr": "Condition standard de laboratoire",
+          "name_es": "Condición estándar de laboratorio",
+          "inputs": {
+            "precursor_flow": 100,
+            "deposition_time": 600,
+            "wafer_area": 706.86,
+            "film_thickness": 4,
+            "temperature": 1050,
+            "activation_energy": 183,
+            "pre_exponential": 10000000000000
+          },
+          "units": {
+            "precursor_flow": "sccm",
+            "deposition_time": "s",
+            "wafer_area": "cm²",
+            "film_thickness": "µm",
+            "temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "pre_exponential": "1/s"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界反应/边界条件",
+          "name_zh_tw": "臨界反應/邊界條件",
+          "name_en": "Critical / Boundary Condition",
+          "name_ja": "臨界・境界実験条件",
+          "name_fr": "Condition critique / limite",
+          "name_es": "Condición crítica / límite",
+          "inputs": {
+            "precursor_flow": 150,
+            "deposition_time": 600,
+            "wafer_area": 706.86,
+            "film_thickness": 4,
+            "temperature": 1100,
+            "activation_energy": 183,
+            "pre_exponential": 10000000000000
+          },
+          "units": {
+            "precursor_flow": "sccm",
+            "deposition_time": "s",
+            "wafer_area": "cm²",
+            "film_thickness": "µm",
+            "temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "pre_exponential": "1/s"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限/失稳条件",
+          "name_zh_tw": "超限/失穩條件",
+          "name_en": "Out-of-Range / Instability Alert",
+          "name_ja": "範囲超過・不安定警告",
+          "name_fr": "Alerte hors plage / instabilité",
+          "name_es": "Alerta fuera de rango / inestabilidad",
+          "inputs": {
+            "precursor_flow": 200,
+            "deposition_time": 600,
+            "wafer_area": 706.86,
+            "film_thickness": 3,
+            "temperature": 1050,
+            "activation_energy": 183,
+            "pre_exponential": 10000000000000
+          },
+          "units": {
+            "precursor_flow": "sccm",
+            "deposition_time": "s",
+            "wafer_area": "cm²",
+            "film_thickness": "µm",
+            "temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "pre_exponential": "1/s"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "非SI/混合单位换算",
+          "name_zh_tw": "非SI/混合單位換算",
+          "name_en": "Non-SI / Mixed Units Conversion",
+          "name_ja": "非SI・混合単位換算",
+          "name_fr": "Conversion non-SI / unités mixtes",
+          "name_es": "Conversión no-SI / unidades mixtas",
+          "inputs": {
+            "precursor_flow": 0.1,
+            "deposition_time": 10,
+            "wafer_area": 109.56,
+            "film_thickness": 0.15748,
+            "temperature": 1323.15,
+            "activation_energy": 183,
+            "pre_exponential": 10000000000000
+          },
+          "units": {
+            "precursor_flow": "slm",
+            "deposition_time": "min",
+            "wafer_area": "in²",
+            "film_thickness": "mil",
+            "temperature": "K",
+            "activation_energy": "kJ/mol",
+            "pre_exponential": "1/s"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密误差与裕度校核",
+          "name_zh_tw": "精密誤差與裕度校核",
+          "name_en": "Precision & Error Margin Check",
+          "name_ja": "精密誤差・マージン検証",
+          "name_fr": "Contrôle d'erreur et de marge",
+          "name_es": "Control de error y margen",
+          "inputs": {
+            "precursor_flow": 95,
+            "deposition_time": 600,
+            "wafer_area": 706.86,
+            "film_thickness": 4000,
+            "temperature": 1050,
+            "activation_energy": 183,
+            "pre_exponential": 10000000000000
+          },
+          "units": {
+            "precursor_flow": "sccm",
+            "deposition_time": "s",
+            "wafer_area": "cm²",
+            "film_thickness": "nm",
+            "temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "pre_exponential": "1/s"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "CH-2021",
+      "slug": "e7-wafer_fab_equipment-08-019--ch-2021",
+      "url": "https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-019--ch-2021",
+      "standard_ref": "EXT7-SEMIS8",
+      "title_en": "Epitaxial Growth & Thickness Control Calculator — 1100 °C Growth Temperature, TTV in µm",
+      "title_zh": "外延生长与厚度控制计算器 · 生长温度 1100℃ · TTV µm",
+      "source_file": "src/e7-wafer_fab_equipment-08-019--ch-2021.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "growth_temperature",
+            "type": "number",
+            "default_value": 1100,
+            "min": 600,
+            "max": 1400,
+            "step": 1,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1,
+              "K": 1,
+              "°F": 0.5555555556
+            },
+            "options": []
+          },
+          {
+            "key": "activation_energy",
+            "type": "number",
+            "default_value": 180,
+            "min": 50,
+            "max": 400,
+            "step": 1,
+            "default_unit": "kJ/mol",
+            "allowed_units": [
+              "kJ/mol",
+              "eV",
+              "kcal/mol"
+            ],
+            "unit_factors_to_si": {
+              "kJ/mol": 1000,
+              "eV": 96485.33212,
+              "kcal/mol": 4184
+            },
+            "options": []
+          },
+          {
+            "key": "ref_growth_rate",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.001,
+            "max": 100,
+            "step": 0.01,
+            "default_unit": "um/min",
+            "allowed_units": [
+              "um/min",
+              "nm/min",
+              "um/h"
+            ],
+            "unit_factors_to_si": {
+              "um/min": 1,
+              "nm/min": 0.001,
+              "um/h": 0.0166666667
+            },
+            "options": []
+          },
+          {
+            "key": "deposition_time",
+            "type": "number",
+            "default_value": 15,
+            "min": 0.1,
+            "max": 600,
+            "step": 0.1,
+            "default_unit": "min",
+            "allowed_units": [
+              "min",
+              "s",
+              "h"
+            ],
+            "unit_factors_to_si": {
+              "min": 60,
+              "s": 1,
+              "h": 3600
+            },
+            "options": []
+          },
+          {
+            "key": "radial_temp_uniformity",
+            "type": "number",
+            "default_value": 0.6,
+            "min": 0,
+            "max": 20,
+            "step": 0.01,
+            "default_unit": "K",
+            "allowed_units": [
+              "K",
+              "°C",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "K": 1,
+              "°C": 1,
+              "°F": 0.5555555556
+            },
+            "options": []
+          },
+          {
+            "key": "tool_baseline_ttv",
+            "type": "number",
+            "default_value": 0.05,
+            "min": 0,
+            "max": 5,
+            "step": 0.001,
+            "default_unit": "um",
+            "allowed_units": [
+              "um",
+              "nm"
+            ],
+            "unit_factors_to_si": {
+              "um": 1,
+              "nm": 0.001
+            },
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ttv_um",
+            "unit": "µm",
+            "precision": 4,
+            "is_primary": true
+          },
+          {
+            "key": "thickness_um",
+            "unit": "µm",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "growth_rate_um_per_min",
+            "unit": "µm/min",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "thermal_ttv_um",
+            "unit": "µm",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "ttv_ratio_percent",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "arrhenius_factor",
+            "unit": "empty",
+            "precision": 6,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准实验条件",
+          "name_zh_tw": "標準實驗條件",
+          "name_en": "Standard Lab Condition",
+          "name_ja": "標準実験条件",
+          "name_fr": "Condition standard de laboratoire",
+          "name_es": "Condición estándar de laboratorio",
+          "inputs": {
+            "growth_temperature": 1100,
+            "activation_energy": 180,
+            "ref_growth_rate": 1,
+            "deposition_time": 15,
+            "radial_temp_uniformity": 0.6,
+            "tool_baseline_ttv": 0.05
+          },
+          "units": {
+            "growth_temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "ref_growth_rate": "um/min",
+            "deposition_time": "min",
+            "radial_temp_uniformity": "K",
+            "tool_baseline_ttv": "um"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界反应/边界条件",
+          "name_zh_tw": "臨界反應/邊界條件",
+          "name_en": "Critical / Boundary Condition",
+          "name_ja": "臨界・境界実験条件",
+          "name_fr": "Condition critique / limite",
+          "name_es": "Condición crítica / límite",
+          "inputs": {
+            "growth_temperature": 1150,
+            "activation_energy": 180,
+            "ref_growth_rate": 1,
+            "deposition_time": 25,
+            "radial_temp_uniformity": 1.2,
+            "tool_baseline_ttv": 0.05
+          },
+          "units": {
+            "growth_temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "ref_growth_rate": "um/min",
+            "deposition_time": "min",
+            "radial_temp_uniformity": "K",
+            "tool_baseline_ttv": "um"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限/失稳条件",
+          "name_zh_tw": "超限/失穩條件",
+          "name_en": "Out-of-Range / Instability Alert",
+          "name_ja": "範囲超過・不安定警告",
+          "name_fr": "Alerte hors plage / instabilité",
+          "name_es": "Alerta fuera de rango / inestabilidad",
+          "inputs": {
+            "growth_temperature": 1180,
+            "activation_energy": 200,
+            "ref_growth_rate": 1,
+            "deposition_time": 30,
+            "radial_temp_uniformity": 2.5,
+            "tool_baseline_ttv": 0.05
+          },
+          "units": {
+            "growth_temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "ref_growth_rate": "um/min",
+            "deposition_time": "min",
+            "radial_temp_uniformity": "K",
+            "tool_baseline_ttv": "um"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "非SI/混合单位换算",
+          "name_zh_tw": "非SI/混合單位換算",
+          "name_en": "Non-SI / Mixed Units Conversion",
+          "name_ja": "非SI・混合単位換算",
+          "name_fr": "Conversion non-SI / unités mixtes",
+          "name_es": "Conversión no-SI / unidades mixtas",
+          "inputs": {
+            "growth_temperature": 2012,
+            "activation_energy": 1.8656,
+            "ref_growth_rate": 1,
+            "deposition_time": 0.25,
+            "radial_temp_uniformity": 1.08,
+            "tool_baseline_ttv": 0.05
+          },
+          "units": {
+            "growth_temperature": "°F",
+            "activation_energy": "eV",
+            "ref_growth_rate": "um/min",
+            "deposition_time": "h",
+            "radial_temp_uniformity": "°F",
+            "tool_baseline_ttv": "um"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密误差与裕度校核",
+          "name_zh_tw": "精密誤差與裕度校核",
+          "name_en": "Precision & Error Margin Check",
+          "name_ja": "精密誤差・マージン検証",
+          "name_fr": "Contrôle d'erreur et de marge",
+          "name_es": "Control de error y margen",
+          "inputs": {
+            "growth_temperature": 1080,
+            "activation_energy": 175,
+            "ref_growth_rate": 1,
+            "deposition_time": 12,
+            "radial_temp_uniformity": 0.4,
+            "tool_baseline_ttv": 0.03
+          },
+          "units": {
+            "growth_temperature": "°C",
+            "activation_energy": "kJ/mol",
+            "ref_growth_rate": "um/min",
+            "deposition_time": "min",
+            "radial_temp_uniformity": "K",
+            "tool_baseline_ttv": "um"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

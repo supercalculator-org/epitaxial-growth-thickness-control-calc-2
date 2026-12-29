@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-00703",
+  "article_key": "ch-06-precursor-efficiency-material-grade-4-cases",
+  "title_en": "1,120°C of Temperature Did Nothing — Flow Alone Split SiHCl3 Precursor Efficiency by 3.2×",
+  "source_report": "https://www.supercalculator.top/insights/ch-06-precursor-efficiency-material-grade-4-cases",
+  "chart_type": "bar",
+  "unit": "%",
+  "labels": [
+    "低牌号/轻质工况",
+    "常用牌号基准",
+    "高牌号/重载工况",
+    "极端介质工况"
+  ],
+  "values": [
+    0.206091,
+    0.122217,
+    0.082115,
+    0.064483
+  ],
+  "highlight_index": 0
+}

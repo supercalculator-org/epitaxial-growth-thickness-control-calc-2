@@ -1,0 +1,328 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-00703",
+    "key": "ch-06-precursor-efficiency-material-grade-4-cases",
+    "kind": "trend",
+    "domain": "CH",
+    "sub_category": "CH-06",
+    "report_url": "https://www.supercalculator.top/insights/ch-06-precursor-efficiency-material-grade-4-cases"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_ch_2119_e7_wafer_fab_equipment_08_033_ch_2119",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CH-2119",
+      "slug": "e7-wafer_fab_equipment-08-033--ch-2119",
+      "site_url": "https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-033--ch-2119",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "precursor_flow": {
+            "type": "number",
+            "description": "precursor_flow (sccm)",
+            "default": 100
+          },
+          "precursor_flow_unit": {
+            "type": "string",
+            "enum": [
+              "sccm",
+              "slm",
+              "mol/min",
+              "mol/s"
+            ],
+            "default": "sccm"
+          },
+          "deposition_time": {
+            "type": "number",
+            "description": "deposition_time (s)",
+            "default": 600
+          },
+          "deposition_time_unit": {
+            "type": "string",
+            "enum": [
+              "s",
+              "min",
+              "h"
+            ],
+            "default": "s"
+          },
+          "wafer_area": {
+            "type": "number",
+            "description": "wafer_area (cm²)",
+            "default": 706.86
+          },
+          "wafer_area_unit": {
+            "type": "string",
+            "enum": [
+              "cm²",
+              "in²",
+              "mm²"
+            ],
+            "default": "cm²"
+          },
+          "film_thickness": {
+            "type": "number",
+            "description": "film_thickness (µm)",
+            "default": 4
+          },
+          "film_thickness_unit": {
+            "type": "string",
+            "enum": [
+              "µm",
+              "nm",
+              "mil",
+              "Å"
+            ],
+            "default": "µm"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "temperature (°C)",
+            "default": 1050
+          },
+          "temperature_unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "default": "°C"
+          },
+          "activation_energy": {
+            "type": "number",
+            "description": "activation_energy (kJ/mol)",
+            "default": 183
+          },
+          "activation_energy_unit": {
+            "type": "string",
+            "enum": [
+              "kJ/mol",
+              "kcal/mol",
+              "eV"
+            ],
+            "default": "kJ/mol"
+          },
+          "pre_exponential": {
+            "type": "number",
+            "description": "pre_exponential (1/s)",
+            "default": 10000000000000
+          },
+          "pre_exponential_unit": {
+            "type": "string",
+            "enum": [
+              "1/s",
+              "1/min"
+            ],
+            "default": "1/s"
+          }
+        },
+        "required": [
+          "precursor_flow",
+          "deposition_time",
+          "wafer_area",
+          "film_thickness",
+          "temperature",
+          "activation_energy",
+          "pre_exponential"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "precursor_efficiency_pct": {
+            "type": "number",
+            "description": "precursor_efficiency_pct (%)"
+          },
+          "si_deposited_mol": {
+            "type": "number",
+            "description": "si_deposited_mol (mol)"
+          },
+          "si_fed_mol": {
+            "type": "number",
+            "description": "si_fed_mol (mol)"
+          },
+          "growth_rate_um_min": {
+            "type": "number",
+            "description": "growth_rate_um_min (µm/min)"
+          },
+          "arrhenius_k_s": {
+            "type": "number",
+            "description": "arrhenius_k_s (s⁻¹)"
+          },
+          "delta_h_kj_mol": {
+            "type": "number",
+            "description": "delta_h_kj_mol (kJ/mol)"
+          },
+          "hcl_byproduct_mol": {
+            "type": "number",
+            "description": "hcl_byproduct_mol (mol)"
+          }
+        }
+      },
+      "source": "src/e7-wafer_fab_equipment-08-033--ch-2119.js"
+    },
+    {
+      "name": "calc_ch_2021_e7_wafer_fab_equipment_08_019_ch_2021",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CH-2021",
+      "slug": "e7-wafer_fab_equipment-08-019--ch-2021",
+      "site_url": "https://www.supercalculator.top/calc/e7-wafer_fab_equipment-08-019--ch-2021",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "growth_temperature": {
+            "type": "number",
+            "description": "growth_temperature (°C)",
+            "default": 1100
+          },
+          "growth_temperature_unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "K",
+              "°F"
+            ],
+            "default": "°C"
+          },
+          "activation_energy": {
+            "type": "number",
+            "description": "activation_energy (kJ/mol)",
+            "default": 180
+          },
+          "activation_energy_unit": {
+            "type": "string",
+            "enum": [
+              "kJ/mol",
+              "eV",
+              "kcal/mol"
+            ],
+            "default": "kJ/mol"
+          },
+          "ref_growth_rate": {
+            "type": "number",
+            "description": "ref_growth_rate (um/min)",
+            "default": 1
+          },
+          "ref_growth_rate_unit": {
+            "type": "string",
+            "enum": [
+              "um/min",
+              "nm/min",
+              "um/h"
+            ],
+            "default": "um/min"
+          },
+          "deposition_time": {
+            "type": "number",
+            "description": "deposition_time (min)",
+            "default": 15
+          },
+          "deposition_time_unit": {
+            "type": "string",
+            "enum": [
+              "min",
+              "s",
+              "h"
+            ],
+            "default": "min"
+          },
+          "radial_temp_uniformity": {
+            "type": "number",
+            "description": "radial_temp_uniformity (K)",
+            "default": 0.6
+          },
+          "radial_temp_uniformity_unit": {
+            "type": "string",
+            "enum": [
+              "K",
+              "°C",
+              "°F"
+            ],
+            "default": "K"
+          },
+          "tool_baseline_ttv": {
+            "type": "number",
+            "description": "tool_baseline_ttv (um)",
+            "default": 0.05
+          },
+          "tool_baseline_ttv_unit": {
+            "type": "string",
+            "enum": [
+              "um",
+              "nm"
+            ],
+            "default": "um"
+          }
+        },
+        "required": [
+          "growth_temperature",
+          "activation_energy",
+          "ref_growth_rate",
+          "deposition_time",
+          "radial_temp_uniformity",
+          "tool_baseline_ttv"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ttv_um": {
+            "type": "number",
+            "description": "ttv_um (µm)"
+          },
+          "thickness_um": {
+            "type": "number",
+            "description": "thickness_um (µm)"
+          },
+          "growth_rate_um_per_min": {
+            "type": "number",
+            "description": "growth_rate_um_per_min (µm/min)"
+          },
+          "thermal_ttv_um": {
+            "type": "number",
+            "description": "thermal_ttv_um (µm)"
+          },
+          "ttv_ratio_percent": {
+            "type": "number",
+            "description": "ttv_ratio_percent (%)"
+          },
+          "arrhenius_factor": {
+            "type": "number",
+            "description": "arrhenius_factor (empty)"
+          }
+        }
+      },
+      "source": "src/e7-wafer_fab_equipment-08-019--ch-2021.js"
+    }
+  ]
+}

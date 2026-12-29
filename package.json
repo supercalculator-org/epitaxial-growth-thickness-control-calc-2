@@ -1,0 +1,21 @@
+{
+  "name": "1-120-c-of-temperature-did-nothing-flow-alone-split-sihcl3-precursor-efficiency",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "1,120°C of Temperature Did Nothing — Flow Alone Split SiHCl3 Precursor Efficiency by 3.2× — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Chemistry",
+    "CH-06",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}
